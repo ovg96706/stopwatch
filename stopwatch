@@ -1,0 +1,33 @@
+import time
+import threading
+
+def display_time(start_time):
+    while True:
+        elapsed_time = time.time() - start_time
+        print(f"\rВремя: {elapsed_time:.2f} секунд.", end="")
+        time.sleep(0.01)
+
+def stopwatch():
+    print("Нажмите 'Enter' для запуска секундомера. Нажмите 'Enter' снова, чтобы остановить. Нажмите 'q' для выхода.")
+    
+    start_time = None
+    timer_thread = None
+
+    while True:
+        user_input = input()
+        
+        if user_input.lower() == 'q':
+            print("\nВыход из секундомера.")
+            break
+        
+        if start_time is None:
+            start_time = time.time() 
+            timer_thread = threading.Thread(target=display_time, args=(start_time,))
+            timer_thread.daemon = True
+            timer_thread.start()
+            print("Секундомер запущен.")
+        else:
+            print(f"\nСекундомер остановлен на {time.time() - start_time:.2f} секунд.")
+            start_time = None  
+
+stopwatch()
